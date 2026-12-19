@@ -1,0 +1,4 @@
+fastapi>=0.110
+uvicorn[standard]>=0.27
+# scoring the experiment (tools/ui_experiment_score.py)
+pandas>=1.5

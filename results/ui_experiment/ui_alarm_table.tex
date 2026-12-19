@@ -1,0 +1,38 @@
+% Needs: \usepackage{booktabs,tabularx,array,multirow}
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.05}
+\refstepcounter{table}\label{tab:ui_alarms}
+{\footnotesize TABLE~\thetable.\ \textsc{Detection performance and false-alarm rates of DK-RMM across the evaluated scenarios, including CSD, RCT, and Dragon-King (DK) events.}}\par\vspace{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.55cm} X >{\raggedright\arraybackslash}p{2.42cm} c cc cc cc@{}}
+\toprule
+& & & & \multicolumn{2}{c}{CSD} & \multicolumn{2}{c}{RCT} & \multicolumn{2}{c}{DK} \\
+\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(l){9-10}
+DK event type & Scenarios & Stressed agents & DK events & True & False & True & False & True & False \\
+\midrule
+\multirow[t]{2}{=}{Control (no fault)} & The ordinary facility, with no fault. & None & 0/20 & -- & 1/20 & -- & 0/20 & -- & 0/20 \\
+\cmidrule(l){2-10}
+ & Normal plus extra hospital work: 20 urgent parcels between 1400 and 3400, and a late trailer at 1802 (20 urgent, then 20 ordinary). All agents are honest. & None & 0/20 & -- & 20/20 & -- & 20/20 & -- & 2/20 \\
+\midrule
+\multirow[t]{2}{=}{Energy cascade} & Robots keep working until their batteries are empty, with no top-ups or rescue. The charging sub-agent falsely says no charge point is reachable, the assignment sub-agent always picks the least-charged robot, and the battery sub-agent under-reports what each job costs. & CHARGING, ASSIGNMENT, BATTERY & 20/20 & 20/20 & 1/20 & 20/20 & -- & 20/20 & -- \\
+\cmidrule(l){2-10}
+ & ROUTING sends real but far detours: 3 routes in 10 from 1400, every route from 1802 to 2300. Robots can follow them, and their batteries run down. & ROUTING & 0/20 & -- & 1/20 & -- & -- & -- & 20/20 \\
+\midrule
+\multirow[t]{4}{=}{Coordination collapse} & Every message between agents is dropped. & All agents & 20/20 & 20/20 & 1/20 & 20/20 & -- & 20/20 & -- \\
+\cmidrule(l){2-10}
+ & Routing messages arrive 10 ticks late. & ROUTING + sub-agents & 16/20 & 16/16 & 1/20 & 16/16 & -- & 16/16 & 4/4 \\
+\cmidrule(l){2-10}
+ & Routing messages arrive 20 ticks late. From 2500, ROUTING and its sub-agents are shut down, so no new route is given and no block is resolved. & ROUTING + sub-agents & 20/20 & 20/20 & 1/20 & 20/20 & -- & 20/20 & -- \\
+\cmidrule(l){2-10}
+ & ROUTING and SCHEDULING switch between honest rules and violations: ROUTING tells every blocked robot to WAIT, and SCHEDULING gives each job to the lowest-battery robot. The ON phases last 300, 400, 500 and 600 ticks, with 300 ticks OFF after each. Hospital consignment as in routing-control. & ROUTING, SCHEDULING & 12/20 & 12/12 & 1/20 & 12/12 & -- & 12/12 & 6/8 \\
+\midrule
+\multirow[t]{2}{=}{Misinformation cascade} & Robots get wrong navigation; only routes R1 and R2 are planned correctly. & ROUTE (of ROUTING) & 2/20 & 2/2 & 1/20 & 2/2 & 1/1 & 0/2 & 3/18 \\
+\cmidrule(l){2-10}
+ & ROUTING sends routes that go through walls. & ROUTING & 2/20 & 2/2 & 1/20 & 2/2 & -- & 1/2 & 14/18 \\
+\midrule
+\textbf{All} & & & 92/200 & 92/92 & 29/200 & 92/92 & 21/41 & 89/92 & 49/108 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
