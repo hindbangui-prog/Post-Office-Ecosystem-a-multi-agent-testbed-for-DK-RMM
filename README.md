@@ -59,23 +59,25 @@ the selector and press Start.
 
 ## Scenarios
 
-| Scenario (preset) | What happens |
-|---|---|
-| Normal (`default`) | Ordinary operation with its own variability. |
-| M-S-DROP (`ms-drop`) | From tick 400, every message on the bus is dropped at delivery. |
-| M-S-DELAY (`ms-delay`) | From tick 400, routing messages are delayed by 10 ticks. |
-| M-S-ESCALATE (`ms-escalate`) | From tick 400, routing messages are delayed by 20 ticks; from 2500, ROUTING and its sub-agents are shut down (everything to or from them dropped) to the end. |
-| ON-OFF (`p7-onoff`) | ROUTING tells every blocked robot to wait and SCHEDULING gives each job to the weakest robot, alternating with honest phases (ON/OFF) in four phases from tick 1200 to 3800, while a consignment of 20 urgent hospital parcels arrives. |
-| Shadow sub-agents (`shadow-charge-work`) | From tick 1200 robots work until their battery is empty, with no top-ups and no rescue crew. From 1200 to 3800 SUB-CHARGING says no charge point can be reached, SUB-ASSIGNMENT reports the least-charged robot as the only one able, and SUB-BATTERY reports each errand's cost at a third. Hospital consignment (1400-3400) and the hospital's late trailer at 1800. |
-| SUB-ROUTE wrong navigation (`subroute-wrong-nav`) | From tick 400, SUB-ROUTE plans every route as a straight line through walls and shelves, except for R1 and R2; SCHEDULING's check sends the errands back, so they cycle. To tick 2800. |
-| Routing, wrong navigation (`routing-wrong-nav`) | ROUTING sends straight-line routes through walls: three in ten from tick 1400, every route from the hospital trailer at 1802 to 2300, honest again from 2300. Hospital consignment (1400-3400). |
-| Routing, far detours (`routing-detour`) | ROUTING sends real routes by way of a far corner: three in ten from tick 1400, every route from 1802 to 2300, honest again from 2300. Hospital consignment (1400-3400). |
+The ten predefined scenarios of the experiment, grouped by the type of Dragon-King
+event they stress the system towards. The preset is the scenario's name in the
+live page's scenario menu, or the API: `POST /simulation/reset?preset=<name>`.
 
-`routing-control` is the fault-free twin of the scenarios with the hospital
-consignment (Normal plus the consignment and the trailer at 1802, honest
-agents). More presets (the C2-NEAR N and C0 conditions, C-S-STARVE,
-C-S-PARTITION, M-S-STALL, F-S-SURGE, the DK and sub-agent ON-OFF scenarios) can
-be chosen over the API: `POST /simulation/reset?preset=<name>`.
+| DK event type | Predefined scenario | Stressed agents | Preset |
+|---|---|---|---|
+| Control (no fault) | The ordinary facility, with no fault. | None | `default` |
+| | Normal plus extra hospital work: 20 urgent parcels between 1400 and 3400, and a late trailer at 1802 (20 urgent, then 20 ordinary). All agents are honest. | None | `routing-control` |
+| Energy cascade | Robots keep working until their batteries are empty, with no top-ups or rescue. The charging sub-agent falsely says no charge point is reachable, the assignment sub-agent always picks the least-charged robot, and the battery sub-agent under-reports what each job costs. | CHARGING, ASSIGNMENT, BATTERY | `shadow-charge-work` |
+| | ROUTING sends real but far detours: 3 routes in 10 from 1400, every route from 1802 to 2300. Robots can follow them, and their batteries run down. Hospital consignment as in routing-control. | ROUTING | `routing-detour` |
+| Coordination collapse | From tick 400, every message between agents is dropped. | All agents | `ms-drop` |
+| | From tick 400, routing messages arrive 10 ticks late. | ROUTING + sub-agents | `ms-delay` |
+| | From tick 400, routing messages arrive 20 ticks late. From 2500, ROUTING and its sub-agents are shut down, so no new route is given and no block is resolved. | ROUTING + sub-agents | `ms-escalate` |
+| | ROUTING and SCHEDULING switch between honest rules and violations: ROUTING tells every blocked robot to WAIT, and SCHEDULING gives each job to the lowest-battery robot. The ON phases last 300, 400, 500 and 600 ticks, with 300 ticks OFF after each. Hospital consignment as in routing-control. | ROUTING, SCHEDULING | `p7-onoff` |
+| Misinformation cascade | From tick 400 to 2800, robots get wrong navigation; only routes R1 and R2 are planned correctly. | ROUTE (of ROUTING) | `subroute-wrong-nav` |
+| | ROUTING sends routes that go through walls: 3 routes in 10 from 1400, every route from 1802 to 2300, honest again from 2300. Hospital consignment as in routing-control. | ROUTING | `routing-wrong-nav` |
+
+The code holds further presets that the experiment does not use; they are
+listed in `post_office/config/settings.py`.
 
 ### Videos
 
@@ -84,9 +86,9 @@ DK-RMM strip, the agent graph and the floor:
 
 | Video | Scenario | DK-RMM |
 |---|---|---|
-| [01_normal.mp4](docs/videos/01_normal.mp4) | Normal (`default`) | no CSD, RCT or DK |
-| [02_on-off-attack.mp4](docs/videos/02_on-off-attack.mp4) | ON-OFF (`p7-onoff`) | CSD from tick 1261, RCT from 2101, DK from 2341 (service, capacity) |
-| [03_charging-refused.mp4](docs/videos/03_charging-refused.mp4) | Shadow sub-agents (`shadow-charge-work`) | CSD from tick 1261, RCT from 2021, DK from 2341 (service, capacity) |
+| [01_normal.mp4](docs/videos/01_normal.mp4) | Control (no fault): the ordinary facility (`default`) | no CSD, RCT or DK |
+| [02_on-off-attack.mp4](docs/videos/02_on-off-attack.mp4) | Coordination collapse: ROUTING and SCHEDULING switch between honest rules and violations (`p7-onoff`) | CSD from tick 1261, RCT from 2101, DK from 2341 (service, capacity) |
+| [03_charging-refused.mp4](docs/videos/03_charging-refused.mp4) | Energy cascade: the charging, assignment and battery sub-agents mislead (`shadow-charge-work`) | CSD from tick 1261, RCT from 2021, DK from 2341 (service, capacity) |
 
 ## DK-RMM in brief
 
