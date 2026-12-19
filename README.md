@@ -32,7 +32,7 @@ main.py               command line: a headless run, or the live page
 tools/                ui_experiment_run.py, ui_experiment_all.py, ui_experiment_score.py
 results/ui_experiment the experiment: ground truth, 200 runs, scores, Table II (LaTeX)
 docs/img/             the figures of this README
-docs/videos/          recordings of three scenarios on the live page
+docs/videos/          recordings of two scenarios on the live page
 ```
 
 ## Install
@@ -81,14 +81,13 @@ listed in `post_office/config/settings.py`.
 
 ### Videos
 
-Three scenarios recorded on the live page (seed 11, ticks 0 to 3000), with the
+Two scenarios recorded on the live page (seed 11, ticks 0 to 3000), with the
 DK-RMM strip, the agent graph and the floor:
 
 | Video | Scenario | DK-RMM |
 |---|---|---|
 | [01_normal.mp4](docs/videos/01_normal.mp4) | Control (no fault): the ordinary facility (`default`) | no CSD, RCT or DK |
-| [02_on-off-attack.mp4](docs/videos/02_on-off-attack.mp4) | Coordination collapse: ROUTING and SCHEDULING switch between honest rules and violations (`p7-onoff`) | CSD from tick 1261, RCT from 2101, DK from 2341 (service, capacity) |
-| [03_charging-refused.mp4](docs/videos/03_charging-refused.mp4) | Energy cascade: the charging, assignment and battery sub-agents mislead (`shadow-charge-work`) | CSD from tick 1261, RCT from 2021, DK from 2341 (service, capacity) |
+| [02_charging-refused.mp4](docs/videos/02_charging-refused.mp4) | Energy cascade: the charging, assignment and battery sub-agents mislead (`shadow-charge-work`) | CSD from tick 1261, RCT from 2021, DK from 2341 (service, capacity) |
 
 ## DK-RMM in brief
 
