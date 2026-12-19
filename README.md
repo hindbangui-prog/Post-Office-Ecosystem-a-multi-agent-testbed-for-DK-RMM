@@ -15,8 +15,8 @@ that log and a read-only snapshot of the facility, and never acts on the run.
 <p align="center"><img src="docs/img/agents.png" width="760" alt="The agent graph"><br>
 <em>The agents: supervisor, planner, the six experts with their sub-agents, and the robots each expert can task.</em></p>
 
-<p align="center"><img src="docs/img/floor.png" width="760" alt="The floor"><br>
-<em>The floor, live: zones, parcels, robots shaded by charge, and the van bays.</em></p>
+<p align="center"><img src="docs/img/floor.gif" width="760" alt="The floor during a normal day"><br>
+<em>The floor during a normal day (ticks 0 to 1500): parcels arrive at intake, robots carry them through sorting and storage to the van bays, vans fill and leave, robots recharge.</em></p>
 
 ## Contents
 
