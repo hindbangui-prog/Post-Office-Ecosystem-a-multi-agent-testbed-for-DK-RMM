@@ -1,8 +1,8 @@
 This repository contains the companion materials for the paper: **A Dragon-King-Based Runtime Monitoring Model for Resilient Multi-Agent Architectures**
 
-# Post Office Ecosystem: a multi-agent testbed for DK-RMM
+# Post Office System: a multi-agent testbed for DK-RMM
 
-A multi-agent simulation of an automated post office monitored by **DK-RMM** (Dragon-King-based Runtime Monitoring Model), a runtime monitoring model that analyses the ecosystem's collective behavior and raises alarms at three levels: **CSD** (Critical Slowing Down, an early-warning signal), **RCT** (Runtime Critical Transition), and **DK** (Dragon King, an extreme event).
+A multi-agent simulation of an automated post office monitored by **DK-RMM** (Dragon-King-based Runtime Monitoring Model), a runtime monitoring model that analyses the system's collective behavior and raises alarms at three levels: **CSD** (Critical Slowing Down, an early-warning signal), **RCT** (Runtime Critical Transition), and **DK** (Dragon King, an extreme event).
 
 
 The facility has five zones (intake, sorting, storage, charging, dispatch) and
@@ -91,7 +91,7 @@ DK-RMM strip, the agent graph and the floor:
 
 ## DK-RMM in brief
 
-DK-RMM reads the ecosystem every 20 ticks on three dimensions: **S** service
+DK-RMM reads the system every 20 ticks on three dimensions: **S** service
 (parcels received and not yet dispatched), **C** productive capacity (the
 fleet's energy deficit plus the robots out of work while work waits) and **I**
 infrastructure (the load on the shared means: dock, shelves, charge points,
@@ -118,7 +118,7 @@ routes, stopped stages, lost messages). Every calibrated value is in
   generalised Pareto tail fitted to the healthy events. The event is a Dragon
   King when p < 0.005 under the fitted tail and under both ends of the tail
   parameter's 99.5% interval, so the whole test's level is at most 0.01 [4],
-  the level Pisarenko & Sornette use. The ecosystem's
+  the level Pisarenko & Sornette use. The system's
   Dragon King is a Dragon King on at least two dimensions at once, one of them
   in an RCT; this collective rule is the model's own.
 
